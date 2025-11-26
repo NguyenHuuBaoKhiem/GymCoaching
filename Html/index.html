@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GYMFIT Fitness Center - Expert Training & Nutrition Plans</title>
+  <meta name="description"
+    content="Transform your fitness journey at GYMFIT. Professional trainers, modern facilities, customized training methods, and nutrition plans for all fitness levels.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-left">GYM</span>
+      <img src="img/index/logo.png" alt="GYMFIT Logo" class="logo-img">
+      <span class="logo-right">FIT</span>
+    </div>
+    <nav class="menu">
+      <a href="index.html">HOME</a>
+      <a href="#about">ABOUT US</a>
+      <a href="#training">TRAINING</a>
+      <a href="#diet">DIET</a>
+      <a href="#goals">GOALS</a>
+      <a href="#contact">CONTACT</a>
+      <a href="#" id="loginBtn">LOGIN</a> <!-- Thêm nút Login -->
+      <a href="#" id="signupBtn">SIGN UP</a> <!-- Thêm nút Sign Up -->
+      <a href="#my-workouts" id="myWorkoutsBtn" style="display: none;">MY WORKOUTS</a>
+      <!-- Ẩn ban đầu, hiển thị sau login -->
+    </nav>
+    <div class="timing">
+      <p>Our Timings<br><strong>8:00am - 5:00pm</strong></p>
+    </div>
+  </header>
+
+  <!-- Modal Login -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Login</h2>
+      <form>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="btn btn-orange">Login</button>
+      </form>
+      <p>Don't have an account? <a href="#" id="switchToSignup">Sign Up</a></p>
+    </div>
+  </div>
+
+  <!-- Modal Sign Up -->
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Sign Up</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="btn btn-orange">Sign Up</button>
+      </form>
+      <p>Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+    </div>
+  </div>
+
+  <section class="hero" id="home">
+    <div class="hero-bg"
+      style="background-image: url('../attached_assets/generated_images/Strength_training_hero_image_813322d4.png');">
+    </div>
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>GYMFIT <span>FITNESS</span> CENTER</h1>
+      <p>Empowering your fitness journey with expert guidance, nutrition plans, and effective training methods.</p>
+      <div class="buttons">
+        <a href="#contact" class="btn btn-orange">CONTACT</a>
+        <a href="#about" class="btn btn-outline">READ MORE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thêm phần My Workouts (sau khi login) -->
+  <section id="my-workouts" class="content-section" style="display: none;"> <!-- Ẩn ban đầu -->
+    <div class="container">
+      <h2>Choose Your Gender for Customized Workouts</h2>
+      <div class="gender-select">
+        <label><input type="radio" name="gender" value="male"> Male</label>
+        <label><input type="radio" name="gender" value="female"> Female</label>
+      </div>
+      <div id="workout-content" style="display: none;">
+        <!-- Nội dung bài tập sẽ được JS inject dựa trên lựa chọn -->
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <h2>About Our Gym</h2>
+      <p>
+        At <strong>GYMFIT</strong>, we provide modern facilities, professional trainers,
+        and a motivating environment to help you achieve your fitness goals.
+        Whether you are new to fitness or an experienced athlete, we have something for everyone.
+      </p>
+      <p>
+        Our mission is to inspire and empower individuals to live healthier, stronger, and happier lives.
+      </p>
+    </div>
+  </section>
+
+  <section class="training" id="training">
+    <div class="container">
+      <h2>Training Methods</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="img/index/Strength_Training.png" alt="Strength Training">
+          <h3>Strength Training</h3>
+          <p>Build muscle, improve endurance, and increase metabolism with guided resistance workouts.</p>
+          <a href="strength-training.html" class="btn btn-orange">Learn More</a>
+        </div>
+        <div class="card">
+          <img src="img/index/Cardio_Workouts.png" alt="Cardio Workouts">
+          <h3>Cardio Workouts</h3>
+          <p>Enhance stamina and heart health through structured running, cycling, and HIIT routines.</p>
+          <a href="cardio-workouts.html" class="btn btn-orange">Learn More</a>
+        </div>
+        <div class="card">
+          <img src="img/index/Yoga_and_Flexibility.png" alt="Yoga and Flexibility">
+          <h3>Yoga & Flexibility</h3>
+          <p>Boost mobility and reduce stress with yoga and flexibility sessions tailored to your needs.</p>
+          <a href="yoga-flexibility.html" class="btn btn-orange">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="diet" id="diet">
+    <div class="container">
+      <h2>Diet & Nutrition Plans</h2>
+      <p class="intro-text">
+        Proper nutrition is the foundation of all fitness goals. Our diet plans are crafted to help you gain lean mass,
+        burn fat, and maintain energy levels.
+      </p>
+      <div class="grid grid-2">
+        <div class="card">
+          <img src="img/index/Muscle_Gain_Diet.png" alt="Muscle Gain Diet">
+          <h3>Muscle Gain Diet</h3>
+          <p>High protein meals, complex carbs, and essential fats to support muscle growth.</p>
+          <a href="muscle-gain-diet.html" class="btn btn-orange">Learn More</a>
+        </div>
+        <div class="card">
+          <img src="img/index/Weight_Loss_Diet.png" alt="Weight Loss Diet">
+          <h3>Weight Loss Diet</h3>
+          <p>Balanced nutrition with calorie control to help you reduce fat sustainably.</p>
+          <a href="weight-loss-diet.html" class="btn btn-orange">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="goals" id="goals">
+    <div class="container">
+      <h2>Choose Your Goal</h2>
+      <div class="grid grid-2">
+        <div class="goal gain">
+          <div class="icon">📈</div>
+          <h3>Gain Weight</h3>
+          <p>Learn how to build healthy mass with proper training and calorie surplus diet plans.</p>
+          <a href="gain-weight.html" class="btn btn-orange">Start Gaining</a>
+        </div>
+        <div class="goal lose">
+          <div class="icon">📉</div>
+          <h3>Lose Weight</h3>
+          <p>Achieve fat loss efficiently through a combination of diet discipline and cardio focus.</p>
+          <a href="lose-weight.html" class="btn btn-outline">Start Losing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="logo">
+            <span class="logo-left">GYM</span>
+            <img src="img/index/logo.png" alt="GYMFIT Logo" class="logo-img">
+            <span class="logo-right">FIT</span>
+          </div>
+          <p>Transform your body, transform your life.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Us</h4>
+          <p>Email: info@gymfit.com</p>
+          <p>Phone: +84 123 456 789</p>
+          <p>Hours: 8:00am - 5:00pm</p>
+        </div>
+        <div class="footer-section">
+          <h4>Follow Us</h4>
+          <p>Facebook | Instagram | Twitter</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 GYMFIT Fitness Center. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
