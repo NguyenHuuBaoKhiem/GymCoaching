@@ -23,14 +23,19 @@
     </a>
     <nav class="menu">
       <a href="index.html">HOME</a>
-      <a href="#about">ABOUT US</a>
-      <a href="#training">TRAINING</a>
-      <a href="#diet">DIET</a>
-      <a href="#goals">GOALS</a>
-      <a href="#contact">CONTACT</a>
-      <a href="#" id="loginBtn">LOGIN</a> <!-- Thêm nút Login -->
-      <a href="#" id="signupBtn">SIGN UP</a> <!-- Thêm nút Sign Up -->
-      <a href="#my-workouts" id="myWorkoutsBtn" style="display: none;">MY WORKOUTS</a>
+      <div class="dropdown" id="WorkoutsBtn" >
+      <a href="#workouts" class="dropbtn">WORKOUTS ▼</a>
+        <div class="dropdown-content">
+          <a href="strength-training.html">Strength</a>
+          <a href="cardio.html">Cardio</a>
+          <a href="yoga.html">Yoga</a>
+        </div>
+      </div>
+      <a href="nutrition.html">NUTRITION</a>
+      <a href="programs.html">PROGRAMS</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="#" id="loginBtn">LOGIN</a> 
+      <a href="#" id="signupBtn">SIGN UP</a> 
       <!-- Ẩn ban đầu, hiển thị sau login -->
     </nav>
     <div class="timing">
@@ -78,8 +83,8 @@
     </div>
   </section>
 
-  <!-- Thêm phần My Workouts (sau khi login) -->
-  <section id="my-workouts" class="content-section" style="display: none;"> <!-- Ẩn ban đầu -->
+  <!-- Thêm phần Workouts (sau khi login) -->
+  <section id="workouts" class="content-section" style="display: none;"> <!-- Ẩn ban đầu -->
     <div class="container">
       <h2>Choose Your Gender for Customized Workouts</h2>
       <div class="gender-select">

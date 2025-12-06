@@ -1240,7 +1240,7 @@ body {
   .tips-section, .foods-section,
   .meal-plan-section, .process-section,
   .training-approach-section, .nutrition-strategy-section,
-  .timeline-section, .avoid-section, .myths-section {
+  .timeline-section, .avoid-section, .myths-section, .related-section {
     padding: 60px 20px;
   }
 
@@ -1396,9 +1396,115 @@ body {
   font-size: 1.2rem;
 }
 
+/* ===== WORKOUT ===== */
 #workout-content {
   background: #1c1c1c;
   padding: 20px;
   border-radius: 8px;
   border: 2px solid #f15a24;
+}
+
+.dropdown {
+  position: relative;
+  display: flex;        
+  align-items: center;  
+  height: 100%;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #fff; 
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1000;
+  border-radius: 4px;
+  top: 100%; 
+  left: 0;
+}
+
+.dropdown-content a {
+  color: #333 !important; 
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+  font-size: 14px; 
+  border-bottom: 1px solid #eee;
+}
+
+.dropdown-content a:hover {
+  background-color: #ff6600; 
+  color: white !important;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.navbar .menu .dropdown .dropbtn {
+  padding: 10px 15px; 
+  cursor: pointer;
+}
+
+/* ===== RELATED SECTION ===== */
+
+.related-section {
+  background: #111; 
+  padding: 80px 20px;
+}
+
+.related-section h2 {
+  color: #f15a24; 
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.related-section .card {
+  background: #1c1c1c; 
+  border: 2px solid #f15a24; 
+  border-radius: 12px;
+  padding: 40px 30px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%; 
+}
+
+.related-section .card:hover {
+  transform: translateY(-8px); 
+  box-shadow: 0 12px 24px rgba(241, 90, 36, 0.2); 
+}
+
+.related-section .card h3 {
+  color: #fff;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.related-section .card p {
+  color: #bbb; 
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 25px; 
+}
+
+.related-section .card .btn-outline {
+  border-color: #fff;
+  color: #fff;
+  margin-top: auto;
+}
+
+.related-section .card .btn-outline:hover {
+  background-color: #f15a24;
+  border-color: #f15a24;
+  color: #fff;
 }

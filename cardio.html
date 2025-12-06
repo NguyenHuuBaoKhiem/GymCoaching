@@ -9,17 +9,29 @@
 </head>
 <body>
   <!-- NAVBAR -->
-  <header class="navbar">
-    <a href="index.html" class="logo"><span class="logo-left">GYM</span><img src="images/index/logo.png" class="logo-img" alt=""><span class="logo-right">FIT</span></a>
+ <header class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-left">GYM</span>
+      <img src="images/index/logo.png" alt="GYMFIT Logo" class="logo-img">
+      <span class="logo-right">FIT</span>
+    </a>
     <nav class="menu">
       <a href="index.html">HOME</a>
-      <a href="index.html#about">ABOUT</a>
-      <a class="active" href="cardio.html">CARDIO</a>
-      <a href="strength-training.html">STRENGTH</a>
-      <a href="index.html#diet">DIET</a>
-      <a href="index.html#contact">CONTACT</a>
+      <div class="dropdown" id="WorkoutsBtn" >
+      <a href="#workouts" class="dropbtn">WORKOUTS ▼</a>
+        <div class="dropdown-content">
+          <a href="strength-training.html">Strength</a>
+          <a href="cardio.html">Cardio</a>
+          <a href="yoga-flexibility.html">Yoga</a>
+        </div>
+      </div>
+      <a href="nutrition.html">NUTRITION</a>
+      <a href="programs.html">PROGRAMS</a>
+      <a href="contact.html">CONTACT</a>
     </nav>
-    <div class="timing"><p>Our Timings<br><strong>8:00am - 5:00pm</strong></p></div>
+    <div class="timing">
+      <p>Our Timings<br><strong>8:00am - 5:00pm</strong></p>
+    </div>
   </header>
 
   <!-- HERO -->
