@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYMFIT - Hồ Sơ Cá Nhân</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="Css/index.css">
+    <link rel="stylesheet" href="Css/ui.css">
+    <link rel="stylesheet" href="Css/login.css">
+    <link rel="stylesheet" href="Css/profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-left">GYM</span>
+            <img src="img/index/logo.png" alt="GYMFIT Logo" class="logo-img">
+            <span class="logo-right">FIT</span>
+        </div>
+        <nav class="menu">
+            <a href="index.html#home" class="menu-item">HOME</a>
+            <a href="index.html#about" class="menu-item">ABOUT US</a>
+            <a href="index.html#training" class="menu-item">TRAINING</a>
+            <a href="index.html#diet" class="menu-item">DIET</a>
+            <a href="index.html#goals" class="menu-item">GOALS</a>
+            <a href="index.html#contact" class="menu-item">CONTACT</a>
+        </nav>
+        <div class="right-controls">
+            <div class="navbar-utility">
+                <button id="toggle-dark-mode" class="utility-btn"><i class="fas fa-moon"></i></button>
+                <button id="lang-toggle" class="utility-btn">EN</button>
+            </div>
+            <div class="user-dropdown">
+                <button class="user-icon-btn" id="userIconBtn">
+                    <span class="icon">👤</span>
+                </button>
+                <div class="dropdown-content" id="userDropdownContent">
+                    <a href="#" id="loginTrigger">LOGIN</a>
+                    <a href="#" id="signupTrigger">SIGN UP</a>
+                    <a href="/profile" id="profileBtn" style="display: none;">PROFILE</a>
+                    <a href="#" id="logoutBtn" style="display: none;">LOGOUT</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="profile-dashboard">
+        <div class="container">
+            <header class="profile-header">
+                <div class="profile-avatar-wrapper">
+                    <div class="profile-avatar" id="avatar-progress">
+                        <span id="initials">G</span>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <h1 id="user-name">Chào mừng, <span id="display-user-name">Member!</span></h1>
+                    <p>Email: <strong id="user-email">guest@gymfit.com</strong></p>
+                    <p>Ngày tham gia: <strong id="join-date">--/--/----</strong></p>
+                </div>
+            </header>
+
+            <div class="profile-content-grid">
+
+                <div class="left-column">
+                    <div class="profile-card info-metrics">
+                        <h3><i class="fas fa-user-cog"></i> Thông Tin & Chỉ Số</h3>
+                        <p>Giới tính: <strong id="user-gender">--</strong></p>
+                        <p>Tuổi: <strong id="display-age">--</strong></p>
+                        <p>Chiều cao: <strong id="user-height-display">-- cm</strong></p>
+                        <p>Cân nặng: <strong id="weight-value">-- kg</strong></p>
+                        <hr>
+
+                        <h4>Chỉ số Sức khỏe </h4>
+                        <p><i class="fas fa-weight-hanging"></i> BMI: <strong id="bmi-value">--</strong> <span
+                                id="bmi-status" class="bmi-normal"></span></p>
+                        <p><i class="fas fa-fire"></i> BMR (Ước tính): <strong id="bmr-value">--</strong> Calo/ngày</p>
+
+                        <h4>Cập nhật Chỉ số</h4>
+                        <form id="metrics-form">
+                            <label for="user-age">Tuổi:</label>
+                            <input type="number" id="user-age" placeholder="Nhập tuổi" required>
+                            <label for="current-weight">Cân nặng (kg):</label>
+                            <input type="number" id="current-weight" placeholder="kg" required>
+                            <label for="user-height">Chiều cao (cm):</label>
+                            <input type="number" id="user-height" placeholder="cm" required>
+                            <button type="submit" class="btn btn-orange btn-sm" style="margin-top:10px;"><i
+                                    class="fas fa-save"></i> Lưu Cập nhật</button>
+                        </form>
+                    </div>
+
+                    <div class="profile-card settings-card">
+                        <h3><i class="fas fa-sliders-h"></i> Cài đặt & Tùy chỉnh</h3>
+
+                        <a href="#" id="change-password-btn" class="settings-link"><i class="fas fa-lock"></i> Đổi Mật
+                            khẩu</a>
+
+                        <a href="#" id="logout-settings-btn" class="settings-link logout-style">
+                            <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                        </a>
+                    </div>
+                </div>
+
+                <div class="right-column">
+
+                    <div class="profile-card rank-card">
+                        <h3><i class="fas fa-crown"></i> Cấp Độ Thành Viên</h3>
+                        <div class="rank-display">
+                            <span class="badge" id="current-rank-display">BRONZE</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="membership-progress-bar" style="width: 0%;"></div>
+                        </div>
+                        <p><i class="far fa-clock"></i> Tổng thời gian hoạt động: <strong id="total-login-time">0
+                                phút</strong></p>
+                    </div>
+
+                    <div class="profile-card body-stats-summary">
+                        <h3><i class="fas fa-chart-line"></i> Lịch Sử Cân Nặng</h3>
+                        <div class="chart-container-full">
+                            <canvas id="weightHistoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="profile-card nutrition-macro">
+                        <h3><i class="fas fa-utensils"></i> Phân Tích Dinh Dưỡng</h3>
+                        <div class="macro-charts-wrapper">
+                            <div class="chart-container-half">
+                                <canvas id="macroChart"></canvas>
+                            </div>
+                            <div class="macro-details">
+                                <p><span class="dot protein"></span> Protein: <strong id="macro-protein">--g</strong>
+                                </p>
+                                <p><span class="dot carb"></span> Carb: <strong id="macro-carb">--g</strong></p>
+                                <p><span class="dot fat"></span> Fat: <strong id="macro-fat">--g</strong></p>
+                                <p class="macro-note"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-card checkin-heatmap">
+                        <h3><i class="fas fa-calendar-check"></i> Lịch Sử Check-in (30 ngày)</h3>
+                        <div class="heatmap-header">
+                            <span class="stat-item">Chuỗi liên tục: <strong id="current-streak">0</strong> ngày</span>
+                            <span class="stat-item">Tỉ lệ hoàn thành: <strong id="completion-rate">0%</strong></span>
+                            <span class="stat-item">Tổng Check-ins: <strong id="total-checkins">0</strong></span>
+                        </div>
+                        <div id="calendar-heatmap" class="heatmap-grid">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/index.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+
+</html>

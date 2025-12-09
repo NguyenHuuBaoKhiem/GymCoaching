@@ -1,0 +1,520 @@
+/* =================================================== */
+/* 1. BASE & GLOBAL STYLES (CHUNG)         */
+/* =================================================== */
+/* ===== RESET VÀ CƠ BẢN ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #000;
+  color: #fff;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Quan trọng: Căn giữa các phần tử con theo chiều dọc */
+  padding: 15px 5%;
+  background-color: #1a1a1a;
+  /* Màu nền Navbar */
+  border-bottom: 4px solid #f15a24;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #f15a24;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #f15a24;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.menu {
+  display: flex;
+  gap: 5px;
+}
+
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 16px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: color 0.3s ease, background-color 0.3s ease;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+}
+
+.menu a:hover,
+.menu a.active {
+  color: #f15a24;
+  background-color: rgba(241, 90, 36, 0.1);
+}
+
+.navbar-utility {
+  /* Đảm bảo nội dung bên trong nó cũng căn giữa (cho trường hợp nút có kích thước khác nhau) */
+  display: flex;
+  align-items: center;
+  margin-right: 15px;
+  /* Giữ khoảng cách với Avatar Dropdown */
+}
+
+.user-dropdown {
+  position: relative;
+  /* Đảm bảo nó được căn giữa theo chiều dọc nếu có bất kỳ padding/margin khác */
+}
+
+/* ===== BUTTONS (Global Utility) ===== */
+.buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 16px 40px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  display: inline-block;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-orange {
+  background-color: #f15a24;
+  color: #fff;
+  border: 2px solid #f15a24;
+}
+
+.btn-orange:hover {
+  background-color: #d94d1a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(241, 90, 36, 0.3);
+}
+
+.btn-outline {
+  border: 2px solid #f15a24;
+  color: #f15a24;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.btn-outline:hover {
+  background-color: #f15a24;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-large {
+  padding: 20px 50px;
+  font-size: 1.1rem;
+}
+
+/* ===== GRID UTILITY ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* ===== FOOTER (Global) ===== */
+.footer {
+  background: #0a0a0a;
+  border-top: 4px solid #f15a24;
+  padding: 60px 20px 20px;
+  color: #aaa;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h4 {
+  color: #f15a24;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.footer-section p {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.footer-section .logo {
+  margin-bottom: 15px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid #333;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* =================================================== */
+/* 2. HOMEPAGE SPECIFIC STYLES               */
+/* =================================================== */
+/* ===== HERO SECTION ===== */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.4) contrast(1.1);
+  z-index: 0;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7));
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  margin-bottom: 24px;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.hero-content h1 span {
+  color: #f15a24;
+}
+
+.hero-content p {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: #e0e0e0;
+  margin-bottom: 32px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== ABOUT SECTION ===== */
+.about {
+  background: linear-gradient(135deg, #f9f9f9 0%, #e8e8e8 100%);
+  color: #333;
+  padding: 100px 20px;
+  border-top: 4px solid #f15a24;
+  text-align: center;
+}
+
+.about h2 {
+  color: #f15a24;
+  font-size: 2.8rem;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.about p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  max-width: 800px;
+  margin: 0 auto 20px;
+  color: #555;
+}
+
+.about strong {
+  color: #f15a24;
+  font-weight: 600;
+}
+
+/* ===== TRAINING, DIET, GOALS SECTIONS (TRANG CHỦ) ===== */
+.training,
+.diet,
+.goals {
+  padding: 100px 20px;
+  background: #111;
+  text-align: center;
+}
+
+.training h2,
+.diet h2,
+.goals h2 {
+  color: #f15a24;
+  font-size: 2.8rem;
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+.intro-text {
+  font-size: 1.1rem;
+  color: #aaa;
+  max-width: 700px;
+  margin: 0 auto 50px;
+  line-height: 1.7;
+}
+
+.card,
+.goal {
+  background: #1c1c1c;
+  border: 2px solid #f15a24;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover,
+.goal:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(241, 90, 36, 0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.card h3,
+.goal h3 {
+  font-size: 1.6rem;
+  margin: 20px 20px 12px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.card p,
+.goal p {
+  padding: 0 20px 20px;
+  color: #bbb;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.card .btn {
+  margin: 0 20px 20px;
+}
+
+/* ===== GOALS SPECIFIC CARD STYLE (TRANG CHỦ) ===== */
+.goal {
+  padding: 50px 30px;
+  text-align: center;
+}
+
+.goal .icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.goal h3 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.goal p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  padding: 0;
+}
+
+.goal .btn {
+  margin-top: 10px;
+}
+
+/* =================================================== */
+/* 3. RESPONSIVE STYLES               */
+/* =================================================== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .menu a {
+    font-size: 0.8rem;
+    padding: 8px 12px;
+  }
+
+  .timing {
+    text-align: center;
+  }
+
+  .hero,
+  .page-hero {
+    min-height: 70vh;
+  }
+
+  .grid,
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about,
+  .training,
+  .diet,
+  .goals,
+  .content-section,
+  .benefits-section,
+  .exercises-section,
+  .routine-section,
+  .tips-section,
+  .foods-section,
+  .meal-plan-section,
+  .process-section,
+  .training-approach-section,
+  .nutrition-strategy-section,
+  .timeline-section,
+  .avoid-section,
+  .myths-section {
+    padding: 60px 20px;
+  }
+
+  .about h2,
+  .training h2,
+  .diet h2,
+  .goals h2,
+  .content-section h2,
+  .benefits-section h2 {
+    font-size: 2rem;
+  }
+
+  .exercise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .approach-content,
+  .nutrition-content {
+    grid-template-columns: 1fr;
+  }
+
+  .approach-details {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline::before {
+    left: 0;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-marker,
+  .timeline-item:nth-child(even) .timeline-marker {
+    order: 1;
+    text-align: left;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-content,
+  .timeline-item:nth-child(even) .timeline-content {
+    order: 2;
+    text-align: left;
+  }
+
+  .food-categories {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .btn {
+    padding: 12px 30px;
+    font-size: 0.85rem;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+  }
+
+  .logo-img {
+    width: 35px;
+    height: 35px;
+  }
+}

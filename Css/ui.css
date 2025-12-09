@@ -1,0 +1,184 @@
+/* ===== UTILITY BUTTONS (LANGUAGE/THEME) styles - TĂNG KÍCH THƯỚC ĐỂ ĐỒNG NHẤT ===== */
+.navbar-utility {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+/*
+ * 1. Đảm bảo quy tắc chung cho tất cả các nút tiện ích (.utility-btn)
+ * đã bao gồm hiệu ứng hover (Nền cam, chữ tối)
+ */
+.utility-btn {
+    background-color: transparent;
+    color: #f15a24;
+    /* Màu chữ/icon ban đầu là cam */
+    border: 1px solid #f15a24;
+    padding: 8px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+    min-width: 45px;
+    height: 38px;
+    text-align: center;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+/* * 2. QUY TẮC HOVER CHUNG (áp dụng cho cả nút ngôn ngữ và nút chủ đề)
+ */
+.utility-btn:hover {
+    background-color: #f15a24;
+    /* Nền chuyển sang màu cam */
+    color: #111;
+    /* Chữ/Icon chuyển sang màu tối */
+}
+
+/*
+ * 3. Đảm bảo nút theme có font-size nhỏ để icon không quá lớn
+ */
+#themeToggle {
+    /* Đảm bảo font-size nhỏ để icon nhỏ lại */
+    font-size: 1rem !important;
+    /* Đảm bảo padding và chiều cao khớp với nút ngôn ngữ */
+    padding: 8px 10px;
+    min-width: 45px;
+    height: 38px;
+    /* Chiều cao cố định */
+    line-height: 1.2;
+    /* background-color: transparent !important; <--- ĐÃ XÓA/COMMENT DÒNG NÀY */
+    border: 1px solid #f15a24;
+
+    /* KHÔNG CẦN THÊM THUỘC TÍNH 'color' Ở ĐÂY */
+}
+
+/* * QUY TẮC BỔ SUNG: Buộc màu icon phải đổi khi hover (GIỮ NGUYÊN)
+ */
+#themeToggle:hover {
+    color: #111 !important;
+}
+
+/* ===== DARK/LIGHT MODE STYLES - NEW ===== */
+
+/* Dark Mode (Giữ nguyên các màu nền đen, chữ trắng hiện tại) */
+body.dark-mode {
+    background-color: #111;
+    color: #fff;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+body.dark-mode .navbar {
+    background-color: #111;
+}
+
+body.dark-mode .card,
+body.dark-mode .goal,
+body.dark-mode .modal-content {
+    background-color: #1c1c1c;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode input[type="email"],
+body.dark-mode input[type="password"],
+body.dark-mode input[type="text"] {
+    background-color: #222;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+/* Light Mode */
+body.light-mode {
+    background-color: #f4f4f4;
+    /* Nền sáng */
+    color: #333;
+    /* Chữ tối */
+    transition: background-color 0.5s, color 0.5s;
+}
+
+body.light-mode .navbar {
+    background-color: #fff;
+    border-bottom: 2px solid #ddd;
+}
+
+body.light-mode .menu a {
+    color: #333;
+}
+
+body.light-mode .menu a:hover,
+body.light-mode .menu a.active {
+    color: #f15a24;
+}
+
+body.light-mode .card,
+body.light-mode .goal,
+body.light-mode .modal-content {
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .logo-left,
+body.light-mode .logo-right {
+    color: #333;
+}
+
+body.light-mode input[type="email"],
+body.light-mode input[type="password"],
+body.light-mode input[type="text"] {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+/* Đảm bảo link màu cam vẫn nổi bật */
+body.light-mode .btn-orange {
+    background-color: #f15a24;
+    color: #fff;
+}
+
+/* ===== STYLE CHO TRƯỜNG SELECT GIỚI TÍNH TRONG MODAL ===== */
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+    /* Đảm bảo label căn lề trái */
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+#signupModal select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    box-sizing: border-box;
+    /* Style cơ bản (Dark Mode) */
+    background-color: #333;
+    /* Nền tối */
+    color: #fff;
+    /* Chữ trắng */
+    border: 1px solid #555;
+    appearance: none;
+    /* Bỏ style mặc định của trình duyệt để trông đẹp hơn */
+}
+
+/* Style cho Select Box khi ở Light Mode */
+body.light-mode #signupModal select {
+    background-color: #fff;
+    /* Nền trắng */
+    color: #333;
+    /* Chữ tối */
+    border: 1px solid #ccc;
+}
+
+.right-controls {
+    display: flex;
+    align-items: center; /* Căn giữa tất cả các thành phần con theo chiều dọc */
+    gap: 15px; /* Thêm khoảng cách giữa các nhóm nút (Utility và Dropdown) */
+}
+
