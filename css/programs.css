@@ -1,0 +1,515 @@
+/* ===== ROOT ===== */
+:root{
+    --bg:#0b0b0b;
+    --card:#111;
+    --muted:#bdbdbd;
+
+    /* MÀU CAM CŨ CỦA GYMFIT */
+    --accent:#f15a24;
+    --accent-2:#d94d1a;
+    --accent-shadow: rgba(241,90,36,0.3);
+
+    --glass: rgba(255,255,255,0.04);
+    --radius:14px;
+    --maxw:1200px;
+
+    font-family:"Poppins", sans-serif;
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    color:#fff;
+}
+
+/* ===== LINKS ===== */
+a{text-decoration:none;color:inherit;transition:0.25s}
+
+/* ===== WRAPPER ===== */
+.wrap{
+    max-width:var(--maxw);
+    margin:auto;
+    padding:40px 20px;
+}
+
+
+
+/* ===========================================================
+                         HERO
+=========================================================== */
+
+.hero{
+    margin-top:30px;
+    background:linear-gradient(180deg, rgba(241,90,36,0.10), rgba(0,0,0,0.12));
+    border-radius:20px;
+    padding:40px;
+    display:flex;
+    gap:36px;
+}
+
+.hero-left{flex:1;}
+
+.orange{color:var(--accent);}
+
+.kicker{
+    display:inline-block;
+    padding:6px 12px;
+    background:var(--glass);
+    border-radius:999px;
+    font-size:13px;
+    color:var(--muted);
+}
+
+.hero h2{
+    font-size:42px;
+    margin:14px 0;
+}
+
+.hero p{
+    color:var(--muted);
+    font-size:15px;
+}
+
+.hero-cta{
+    display:flex;
+    gap:14px;
+    margin-top:20px;
+}
+
+/* BUTTONS */
+.btn{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    padding:12px 18px;
+    border-radius:999px;
+    color:#000;
+    font-weight:700;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 10px 25px var(--accent-shadow);
+}
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.btn.secondary{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.10);
+    color:var(--muted);
+}
+
+.neon-line{
+    height:6px;
+    background:linear-gradient(90deg,transparent,var(--accent-shadow),transparent);
+    border-radius:999px;
+    margin-top:20px;
+}
+
+/* Right hero box */
+.hero-right{
+    width:320px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+.info-box{
+    padding:14px;
+    background:var(--glass);
+    border-radius:12px;
+}
+.info-box span{
+    font-size:13px;
+    color:var(--muted);
+}
+.info-box strong{
+    font-size:22px;
+}
+
+/* ===========================================================
+                        PROGRAM LIST
+=========================================================== */
+.section-title{
+    margin:10px 0 20px;
+}
+
+.programs{
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+}
+
+.program{
+    display:grid;
+    grid-template-columns:1fr 280px;
+    background:rgba(255,255,255,0.03);
+    padding:22px;
+    border-radius:var(--radius);
+    border:1px solid rgba(255,255,255,0.06);
+    transition:0.25s;
+}
+.program:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+
+.pill{
+    padding:6px 12px;
+    background:rgba(255,255,255,0.04);
+    border-radius:999px;
+    font-size:13px;
+    color:var(--muted);
+}
+
+.badges{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:10px 0;
+}
+
+.desc{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.meta .row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    color:var(--muted);
+    margin-top:6px;
+}
+
+.program-right{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    align-items:flex-end;
+}
+
+.stats{
+    display:flex;
+    gap:10px;
+}
+.stat{
+    padding:10px;
+    background:rgba(241,90,36,0.15);
+    color:var(--accent);
+    border-radius:12px;
+    font-weight:700;
+}
+
+.actions{
+    display:flex;
+    gap:12px;
+}
+
+.ghost{
+    padding:10px 14px;
+    border:1px solid rgba(255,255,255,0.10);
+    border-radius:12px;
+    color:var(--muted);
+    font-weight:600;
+}
+.ghost:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+}
+
+
+/* css 9 file html*/
+
+/* ===========================================================
+                     PROGRAM DETAIL PAGE
+   (Dùng chung cho 9 trang: weightloss, musclegain, bulking...)
+=========================================================== */
+
+.hero-program {
+    margin-top: 40px;
+    background: linear-gradient(180deg, rgba(241,90,36,0.10), rgba(0,0,0,0.20));
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.hero-program h2 {
+    font-size: 40px;
+    margin: 8px 0 12px;
+}
+
+.hero-program p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.program-detail-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.program-detail-box {
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+    font-size: 15px;
+}
+
+.program-section {
+    margin-top: 50px;
+}
+
+.program-section h3 {
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+.program-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 20px;
+    border-radius: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.week-table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 18px;
+}
+
+.week-table th,
+.week-table td {
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 12px;
+    font-size: 15px;
+}
+
+.week-table th {
+    background: rgba(241,90,36,0.20);
+    color: #fff;
+}
+
+.highlight {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.tip-box {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 16px;
+    font-size: 15px;
+}
+
+@media (max-width: 900px) {
+    .hero-program {
+        padding: 28px;
+    }
+
+    .hero-program h2 {
+        font-size: 32px;
+    }
+
+    .program-detail-info {
+        flex-direction: column;
+    }
+}
+
+/* ================= ENHANCED DESIGN FOR PROGRAM PAGE ================= */
+
+/* Program section spacing */
+.program-section {
+    margin-top: 60px;
+}
+
+/* Card style for roadmap & weekly plans */
+.program-box {
+    background: linear-gradient(
+        180deg,
+        rgba(241,90,36,0.06),
+        rgba(0,0,0,0.35)
+    );
+    border: 1px solid rgba(241,90,36,0.25);
+    box-shadow: 
+        0 10px 30px rgba(0,0,0,0.5),
+        inset 0 0 60px rgba(241,90,36,0.02);
+    padding: 28px;
+    border-radius: 18px;
+    backdrop-filter: blur(4px);
+    transition: 0.3s ease;
+}
+
+.program-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 20px 50px rgba(0,0,0,0.7),
+        inset 0 0 80px rgba(241,90,36,0.05);
+}
+
+/* Week title */
+.program-box h4 {
+    margin-top: 40px;
+    font-size: 22px;
+    color: var(--accent);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Diet title */
+.program-box h5 {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #fff;
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+}
+
+/* Table style enhancement */
+.week-table {
+    border-collapse: separate;
+    border-spacing: 0 12px; /* spacing between rows */
+}
+
+/* Each row becomes a card */
+.week-table tr {
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.06),
+        0 6px 18px rgba(0,0,0,0.6);
+    transition: 0.25s ease;
+}
+
+.week-table tr:hover {
+    background: rgba(241,90,36,0.08);
+    transform: scale(1.01);
+}
+
+/* Table cells */
+.week-table td {
+    border: none !important;
+    padding: 14px 18px !important;
+    font-size: 15px;
+}
+
+.week-table td:first-child {
+    width: 160px;
+    font-weight: 700;
+    color: var(--accent);
+    border-radius: 12px 0 0 12px;
+}
+
+.week-table td:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+/* Roadmap paragraph look nicer */
+.program-box p {
+    background: rgba(255,255,255,0.03);
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 12px;
+}
+
+/* Section titles */
+.program-section h3 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* Mobile improvements */
+@media (max-width: 768px) {
+    .program-box {
+        padding: 20px;
+    }
+
+    .week-table td:first-child {
+        width: 120px;
+        font-size: 14px;
+    }
+}
+
+/* ===== WEEK CARD (khung từng tuần riêng biệt) ===== */
+.week-card {
+  background: #111;
+  border: 2px solid rgba(255, 122, 0, 0.25);
+  border-radius: 18px;
+  padding: 25px 25px 30px;
+  margin: 40px 0;
+  box-shadow: 0 0 20px rgba(255, 122, 0, 0.1);
+  transition: all 0.25s ease;
+}
+
+.week-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(255, 122, 0, 0.25);
+}
+
+.week-card h4 {
+  font-size: 22px;
+  color: #ff7a00;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  border-left: 6px solid #ff7a00;
+  padding-left: 12px;
+}
+
+/* ===== TABLE STYLE ===== */
+.week-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  margin-bottom: 25px;
+}
+
+.week-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 15px;
+}
+
+.week-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===== DIET TITLE ===== */
+.week-card h5 {
+  margin-top: 15px;
+  font-size: 17px;
+  color: #ff7a00;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== NOTES SECTION ===== */
+.notes-section {
+  margin-top: 80px;
+}
+
+.notes-box {
+  background: #111;
+  border: 2px solid rgba(255, 122, 0, 0.35);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 0 25px rgba(255, 122, 0, 0.15);
+}
+
+.notes-box ul {
+  padding-left: 20px;
+}
+
+.notes-box li {
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
