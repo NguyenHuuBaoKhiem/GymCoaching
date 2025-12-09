@@ -1,0 +1,44 @@
+body {
+  background: #0f0f0f;   /* xám đen chuẩn GYMFIT */
+}
+.article-hero {
+background: linear-gradient(rgba(0,0,0,.60), rgba(0,0,0,.55)),
+            url('../Images/nutrition/thucdon1.jpg') center/cover no-repeat;
+  padding: 200px 20px;
+  text-align: center;
+  color: #fff;
+}
+.article-hero h1{font-size:4.5rem;line-height:1.2;margin:0}
+.article-hero .highlight{color:#ff6b00;font-size:5.2rem}
+.article-hero .subtitle{font-size:1.5rem;margin-top:20px;opacity:.9}
+
+.article-container{max-width:1000px;margin:0 auto;padding:80px 20px;line-height:1.9;color:#ddd;font-size:1.15rem}
+.article-container h2{font-size:2.6rem;color:#ff6b00;margin:60px 0 25px}
+.article-container h3{font-size:2rem;color:#fff;margin:45px 0 20px}
+.article-container p{margin:20px 0}
+
+.highlight-box{background:rgba(255,107,0,.12);border-left:6px solid #ff6b00;padding:30px;border-radius:12px;margin:50px 0;font-size:1.25rem;font-weight:500}
+
+.img-full{text-align:center;margin:60px 0}
+.img-full img{max-width:100%;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+
+.big-list{font-size:1.25rem;line-height:2.2;margin:40px 0;padding-left:20px}
+.big-list li{margin:15px 0}
+
+.cta-final{background:#111;padding:100px 20px;text-align:center;border-top:5px solid #ff6b00;margin-top:100px}
+.cta-final h2{color:#ff6b00;font-size:3.2rem;margin-bottom:20px}
+.cta-final p{font-size:1.4rem;margin:30px 0}
+
+/* Bảng thực đơn */
+.meal-table {width:100%;max-width:950px;margin:60px auto;border-collapse:collapse;background:#111;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.7);font-size:1.15rem}
+.meal-table th {background:#ff6b00;color:#000;padding:24px;text-align:center;font-weight:900;font-size:1.35rem}
+.meal-table td {padding:20px;text-align:center;border-bottom:1px solid #333}
+.meal-table tr:last-child td {border:none;font-weight:700;color:#ff6b00}
+
+/* Responsive */
+@media(max-width:768px){
+  .article-hero h1{font-size:3.2rem}
+  .article-hero .highlight{font-size:3.8rem}
+  .article-container h2{font-size:2.2rem}
+  .cta-final h2{font-size:2.6rem}
+}
