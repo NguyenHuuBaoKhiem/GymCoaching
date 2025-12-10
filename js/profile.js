@@ -147,17 +147,25 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // --- XỬ LÝ NGÀY THAM GIA ---
         if (user.joinDate) {
-            const dateObj = new Date(user.joinDate);
-            
-            // Định dạng kiểu Việt Nam (Ngày/Tháng/Năm)
+    try {
+        const dateObj = new Date(user.joinDate);
+        
+        // Kiểm tra xem ngày có hợp lệ không
+        if (!isNaN(dateObj.getTime())) {
             const day = dateObj.getDate().toString().padStart(2, '0');
             const month = (dateObj.getMonth() + 1).toString().padStart(2, '0');
             const year = dateObj.getFullYear();
-
             setText('join-date', `${day}/${month}/${year}`);
         } else {
-            setText('join-date', "Không xác định");
+            setText('join-date', "Ngày không hợp lệ");
         }
+        } catch (e) {
+        setText('join-date', "--/--/----");
+        }
+        } else {
+        // Nếu là tài khoản cũ chưa có joinDate, hiển thị mặc định
+        setText('join-date', "Thành viên cũ"); 
+    }
         // -----------------------------------------
 
         const weight = parseFloat(user.weight) || 0; 

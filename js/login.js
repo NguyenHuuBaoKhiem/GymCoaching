@@ -179,7 +179,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 password: password, // Lưu pass y nguyên (bao gồm dấu cách nếu có)
                 gender: gender,
                 checkInHistory: [],
-                weightHistory: []
+                weightHistory: [],
+                joinDate: new Date().toISOString()
             };
 
             users.push(newUser);
