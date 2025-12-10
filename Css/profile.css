@@ -489,65 +489,60 @@ body.dark-mode .day-box.today:not(.checked) {
 }
 
 /* ================================================= */
-/* 2. MOBILE (Dưới 768px)*/
+/* 2. MOBILE (Dưới 768px) - MENU HIỂN THỊ HẾT (WRAP) */
 /* ================================================= */
 @media screen and (max-width: 768px) {
     
     /* --- Navbar tổng thể --- */
     .navbar {
         flex-direction: column;
-        padding: 0; 
-        background-color: #111; 
+        padding: 0;
+        background-color: #111;
+        width: 100%;
     }
 
     /* --- Logo --- */
     .logo {
-        padding: 15px 0; 
+        padding: 15px 0;
+        margin: 0 auto;
     }
 
-    /* --- MENU LƯỚT NGANG --- */
+    /* --- MENU --- */
     .menu {
         width: 100%;
         display: flex;
-        flex-wrap: nowrap !important; 
-        overflow-x: auto;  
-        justify-content: flex-start;
+        flex-wrap: wrap !important;
+        justify-content: center;
         align-items: center;
-        gap: 0; 
-        
+        gap: 5px; 
         border-top: 1px solid #222; 
         border-bottom: 1px solid #222;
-        
-        /* Ẩn thanh cuộn */
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+        padding: 10px 5px; 
+        overflow-x: hidden;
     }
 
-    /* Ẩn thanh cuộn trên Chrome/Safari */
     .menu::-webkit-scrollbar {
         display: none; 
     }
     
-    /* Style cho từng mục menu  */
     .menu a, .menu-item {
         flex: 0 0 auto;
-        white-space: nowrap;
-        font-size: 0.9rem;
+        font-size: 0.85rem; 
         font-weight: 600;
         text-transform: uppercase;
         color: #ccc; 
         text-decoration: none;
-        padding: 15px 20px; 
+        padding: 10px 15px; 
         background: transparent !important;
         border: none !important;
-        border-radius: 0 !important;
+        border-radius: 5px !important; 
         position: relative; 
     }
 
-    /* Hiệu ứng khi Active/Hover  */
+    /* Hiệu ứng khi chọn */
     .menu a:hover, .menu a.active {
         color: #f15a24; 
-        background: rgba(255, 255, 255, 0.03) !important; 
+        background: rgba(255, 255, 255, 0.05) !important; 
     }
 
     /* --- Phần User & Darkmode --- */
@@ -557,8 +552,10 @@ body.dark-mode .day-box.today:not(.checked) {
         justify-content: center;
         padding: 15px 0;
         border-top: 1px solid #222; 
+        margin-top: 5px;
     }
 
+    /* --- Header Profile --- */
     .profile-header {
         flex-direction: column;
         text-align: center;
