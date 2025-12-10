@@ -162,7 +162,7 @@
     display: flex;
     align-items: center;
     background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.6)),
-                url('../Images/nutrition/trangchu.jpg') center/cover no-repeat;
+                url('../images/nutrition/trangchu.jpg') center/cover no-repeat;
 }
 
 .hero-content {

@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             } else {
                 console.log("=> KẾT QUẢ: Thất bại. Không tìm thấy cặp Email/Pass này.");
-                alert("Sai Email hoặc Mật khẩu! (Hãy nhấn F12 -> Console để xem chi tiết)");
+                alert("Sai Email hoặc Mật khẩu!");
             }
         };
     }
