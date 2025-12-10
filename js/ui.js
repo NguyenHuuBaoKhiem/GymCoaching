@@ -1,7 +1,3 @@
-// ===============================================
-// FILE: js/ui.js - Xử lý UI/UX chung (Theme, Lang, Modals UI) - SAFE VERSION
-// ===============================================
-
 (function () {
     const DEBUG = true; // bật false để tắt log
 
@@ -109,12 +105,7 @@
                 console.error('[UI] error in modal outside click handler', err);
             }
         });
-
-        // Prevent accidental global preventDefault in other files:
-        // (This is a defensive helper: if some other code tries to call e.preventDefault() on window click globally,
-        // it won't stop our dropdown from toggling because we use stopPropagation on the icon click.)
     }
-
-    // Export to global so script.js can call it if needed
+    
     window.initializeUIControls = initializeUIControls;
 })();

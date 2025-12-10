@@ -270,3 +270,31 @@ document.addEventListener('DOMContentLoaded', function() {
     // Khởi chạy
     updateAuthUI();
 });
+
+// ===============================================
+// BỘ ĐẾM THỜI GIAN HOẠT ĐỘNG 
+// ===============================================
+setInterval(() => {
+    // 1. Lấy user hiện tại
+    const userJson = localStorage.getItem('currentUser');
+    
+    if (userJson) {
+        const user = JSON.parse(userJson);
+        
+        // 2. Khởi tạo nếu chưa có
+        if (!user.totalLoginTime) user.totalLoginTime = 0;
+
+        // 3. Cộng thêm 1 phút
+        user.totalLoginTime = parseInt(user.totalLoginTime) + 1;
+
+        // 4. Lưu ngược lại vào localStorage
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        
+        const listUsers = JSON.parse(localStorage.getItem('listUsers')) || [];
+        const userIndex = listUsers.findIndex(u => u.email === user.email);
+        if (userIndex !== -1) {
+            listUsers[userIndex].totalLoginTime = user.totalLoginTime;
+            localStorage.setItem('listUsers', JSON.stringify(listUsers));
+        }
+    }
+}, 60000); 

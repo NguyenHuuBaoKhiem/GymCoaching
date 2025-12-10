@@ -64,20 +64,18 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function startLocalTimeTracker(userData) {
-        let totalTime = parseInt(userData.totalLoginTime) || 0;
-        updateRankDisplay(totalTime);
-        if (window.rankInterval) clearInterval(window.rankInterval);
+    let totalTime = parseInt(userData.totalLoginTime) || 0;
+    updateRankDisplay(totalTime);
 
-        window.rankInterval = setInterval(() => {
-            totalTime++; 
-            updateRankDisplay(totalTime);
-            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-            if(currentUser) {
-                currentUser.totalLoginTime = totalTime;
-                localStorage.setItem('currentUser', JSON.stringify(currentUser));
-            }
-        }, 60000); 
-    }
+    if (window.rankInterval) clearInterval(window.rankInterval);
+
+    window.rankInterval = setInterval(() => {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if(currentUser) {
+            updateRankDisplay(currentUser.totalLoginTime || 0);
+        }
+    }, 5000); 
+}
 
     // --- 3. HÀM CẬP NHẬT GIAO DIỆN ---
     function updateBodyStats(w, h, gender, age) {
@@ -433,3 +431,98 @@ document.addEventListener('DOMContentLoaded', function() {
     // Chạy hàm load khi trang đã sẵn sàng
     loadUserProfile();
 });
+
+    // 10.Logic đổi mật khẩu
+    const passModal = document.getElementById('passwordModal');
+    const openPassBtn = document.getElementById('btn-open-changepass'); // Nút có sẵn của bạn
+    const closePassBtn = document.getElementById('closePassModal');
+    const passForm = document.getElementById('changePassForm');
+
+    //  Mở Modal khi bấm nút
+    if (openPassBtn) {
+        openPassBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (passModal) passModal.style.display = 'block';
+        });
+    }
+
+    //  Đóng Modal
+    if (closePassBtn) {
+        closePassBtn.addEventListener('click', () => {
+            if (passModal) passModal.style.display = 'none';
+        });
+    }
+
+    // Đóng khi click ra ngoài
+    window.addEventListener('click', (e) => {
+        if (e.target === passModal) {
+            passModal.style.display = 'none';
+        }
+    });
+
+    //  Xử lý khi bấm LƯU 
+    if (passForm) {
+        passForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const oldPass = document.getElementById('old-pass').value;
+            const newPass = document.getElementById('new-pass').value;
+            const confirmPass = document.getElementById('confirm-pass').value;
+
+            // Lấy dữ liệu từ LocalStorage
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const listUsers = JSON.parse(localStorage.getItem('listUsers')) || [];
+
+            // --- KIỂM TRA LỖI ---
+            if (!currentUser) {
+                alert("Lỗi phiên đăng nhập! Vui lòng đăng nhập lại.");
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Kiểm tra mật khẩu cũ
+            if (oldPass !== currentUser.password) {
+                alert("Mật khẩu hiện tại không đúng!");
+                return;
+            }
+
+            // Kiểm tra mật khẩu mới
+            if (newPass.length < 1) {
+                alert("Mật khẩu mới không được để trống!");
+                return;
+            }
+
+            if (newPass === oldPass) {
+                alert("Mật khẩu mới không được trùng với mật khẩu cũ!");
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                alert("Mật khẩu xác nhận không khớp!");
+                return;
+            }
+
+            // CẬP NHẬT DỮ LIỆU 
+            
+            // Tìm và cập nhật trong danh sách tổng (listUsers)
+            const userIndex = listUsers.findIndex(u => u.email === currentUser.email);
+            
+            if (userIndex !== -1) {
+                // Cập nhật mật khẩu mới vào Database ảo
+                listUsers[userIndex].password = newPass;
+                localStorage.setItem('listUsers', JSON.stringify(listUsers));
+
+                // Cập nhật user hiện tại (Để logic không bị lỗi nếu chưa logout ngay)
+                currentUser.password = newPass;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+                alert("Đổi mật khẩu thành công! Vui lòng đăng nhập lại.");
+                
+                // Đăng xuất bắt buộc để đảm bảo an toàn
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html'; 
+            } else {
+                alert("Lỗi hệ thống: Không tìm thấy tài khoản gốc.");
+            }
+        });
+    }
