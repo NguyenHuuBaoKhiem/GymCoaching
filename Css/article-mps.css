@@ -98,3 +98,26 @@ body {
   color: #f87171;
   font-weight: 700;
 }
+/* HERO – Fix font quá to trên mobile */
+@media (max-width: 768px) {
+  .article-hero h1 {
+    font-size: 2.4rem;
+  }
+  .article-hero .highlight {
+    font-size: 3rem;
+  }
+  .article-hero .subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+/* Bảng MPS – Thu gọn trên mobile */
+@media (max-width: 768px) {
+  .mps-table {
+    font-size: 0.9rem;
+  }
+  .mps-table th,
+  .mps-table td {
+    padding: 12px;
+  }
+}

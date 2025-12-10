@@ -307,3 +307,33 @@ html {
 .blog-card:not(.visible) {
     display: none !important;
 }
+/* FIX MOBILE BREAKPOINTS */
+@media (max-width: 480px) {
+
+  .hero-content {
+      padding: 0 20px;
+  }
+
+  .hero-text h1 {
+      font-size: 2.4rem;
+  }
+
+  .hero-text .highlight {
+      font-size: 3.2rem;
+  }
+
+  .intro-right img {
+      width: 100% !important;
+      height: auto !important;
+  }
+
+  .grid-3 {
+      grid-template-columns: 1fr !important;
+  }
+
+}
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+}

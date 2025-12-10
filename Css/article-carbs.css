@@ -56,3 +56,128 @@ background: linear-gradient(rgba(0,0,0,.60), rgba(0,0,0,.55)),
   padding: 30px 20px !important;
   line-height: 1.4 !important;
 }
+/* =============================
+   🔥 FIX RESPONSIVE CHO MOBILE
+   ============================= */
+
+/* Tablet */
+@media (max-width: 768px) {
+
+    .article-hero {
+        padding: 140px 20px; 
+    }
+
+    .article-hero h1 {
+        font-size: 3rem;
+    }
+
+    .article-hero .highlight {
+        font-size: 3.6rem;
+    }
+
+    .article-hero .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .article-container {
+        padding: 60px 16px;
+        font-size: 1.05rem;
+    }
+
+    .article-container h2 {
+        font-size: 2.1rem;
+    }
+
+    .article-container h3 {
+        font-size: 1.7rem;
+    }
+
+    /* bảng */
+    .carbs-table {
+        font-size: 1rem;
+    }
+
+    .carbs-table th {
+        padding: 20px !important;
+        font-size: 1.2rem !important;
+    }
+
+    .carbs-table td {
+        padding: 16px;
+    }
+
+    .cta-final h2 {
+        font-size: 2.5rem;
+    }
+}
+
+
+/* Mobile nhỏ (iPhone 12 mini, Android 360px) */
+@media (max-width: 480px) {
+
+    .article-hero {
+        padding: 110px 16px;
+    }
+
+    .article-hero h1 {
+        font-size: 2.4rem;
+        line-height: 1.2;
+    }
+
+    .article-hero .highlight {
+        font-size: 2.9rem;
+    }
+
+    .article-hero .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .article-container {
+        padding: 40px 14px;
+        font-size: 1rem;
+    }
+
+    .article-container h2 {
+        font-size: 1.8rem;
+        margin-top: 40px;
+    }
+
+    .article-container h3 {
+        font-size: 1.45rem;
+    }
+
+    .highlight-box {
+        padding: 22px;
+        font-size: 1.05rem;
+    }
+
+    .big-list {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    /* bảng */
+    .carbs-table {
+        box-shadow: none;
+    }
+
+    .carbs-table th {
+        padding: 18px 10px !important;
+        font-size: 1.1rem !important;
+        letter-spacing: 1px !important;
+    }
+
+    .carbs-table td {
+        padding: 14px 10px;
+        font-size: 0.95rem;
+        word-break: break-word;
+    }
+
+    .cta-final h2 {
+        font-size: 2.1rem;
+    }
+
+    .cta-final p {
+        font-size: 1.15rem;
+    }
+}
