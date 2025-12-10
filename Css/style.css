@@ -233,13 +233,17 @@ body {
 }
 
 /* ===== TRAINING, DIET, GOALS ===== */
-.training, .diet, .goals {
+.training,
+.diet,
+.goals {
   padding: 100px 20px;
   background: #111;
   text-align: center;
 }
 
-.training h2, .diet h2, .goals h2 {
+.training h2,
+.diet h2,
+.goals h2 {
   color: #f15a24;
   font-size: 2.8rem;
   margin-bottom: 50px;
@@ -273,7 +277,8 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
 
-.card, .goal {
+.card,
+.goal {
   background: #1c1c1c;
   border: 2px solid #f15a24;
   border-radius: 12px;
@@ -281,7 +286,8 @@ body {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.card:hover, .goal:hover {
+.card:hover,
+.goal:hover {
   transform: translateY(-8px);
   box-shadow: 0 12px 24px rgba(241, 90, 36, 0.2);
 }
@@ -292,14 +298,16 @@ body {
   object-fit: cover;
 }
 
-.card h3, .goal h3 {
+.card h3,
+.goal h3 {
   font-size: 1.6rem;
   margin: 20px 20px 12px;
   color: #fff;
   font-weight: 600;
 }
 
-.card p, .goal p {
+.card p,
+.goal p {
   padding: 0 20px 20px;
   color: #bbb;
   line-height: 1.6;
@@ -1226,27 +1234,45 @@ body {
     text-align: center;
   }
 
-  .hero, .page-hero {
+  .hero,
+  .page-hero {
     min-height: 70vh;
   }
 
-  .grid, .grid-2, .grid-3, .grid-4 {
+  .grid,
+  .grid-2,
+  .grid-3,
+  .grid-4 {
     grid-template-columns: 1fr;
     gap: 30px;
   }
 
-  .about, .training, .diet, .goals,
-  .content-section, .benefits-section,
-  .exercises-section, .routine-section,
-  .tips-section, .foods-section,
-  .meal-plan-section, .process-section,
-  .training-approach-section, .nutrition-strategy-section,
-  .timeline-section, .avoid-section, .myths-section {
+  .about,
+  .training,
+  .diet,
+  .goals,
+  .content-section,
+  .benefits-section,
+  .exercises-section,
+  .routine-section,
+  .tips-section,
+  .foods-section,
+  .meal-plan-section,
+  .process-section,
+  .training-approach-section,
+  .nutrition-strategy-section,
+  .timeline-section,
+  .avoid-section,
+  .myths-section {
     padding: 60px 20px;
   }
 
-  .about h2, .training h2, .diet h2, .goals h2,
-  .content-section h2, .benefits-section h2 {
+  .about h2,
+  .training h2,
+  .diet h2,
+  .goals h2,
+  .content-section h2,
+  .benefits-section h2 {
     font-size: 2rem;
   }
 
@@ -1323,7 +1349,7 @@ body {
   width: 100%;
   height: 100%;
   overflow: auto;
-  background-color: rgba(0,0,0,0.8);
+  background-color: rgba(0, 0, 0, 0.8);
 }
 
 .modal-content {
@@ -1402,4 +1428,59 @@ body {
   padding: 20px;
   border-radius: 8px;
   border: 2px solid #f15a24;
+}
+
+/* ==== FIX MENU VỠ – KHÔNG DÙNG HAMBURGER ==== */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  /* QUAN TRỌNG */
+}
+
+/* Menu luôn nằm trên 1 hàng */
+.menu {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 20px;
+  white-space: nowrap;
+}
+
+/* Link không bị xuống dòng */
+.menu a {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Logo không bị đẩy to quá */
+.logo {
+  flex-shrink: 0;
+}
+
+.right-controls {
+  flex-shrink: 0;
+}
+
+/* Responsive: thu nhỏ chữ thay vì vỡ layout */
+@media (max-width: 768px) {
+  .menu {
+    gap: 12px;
+  }
+
+  .menu a {
+    font-size: 13px;
+  }
+
+  .logo img {
+    height: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu a {
+    font-size: 12px;
+  }
 }
