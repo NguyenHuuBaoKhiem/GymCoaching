@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Màu sắc: Nếu là dữ liệu thật thì có màu, nếu là placeholder thì màu xám nhạt
         const bgColors = isPlaceholder 
             ? ['#e0e0e0', '#e0e0e0', '#e0e0e0'] 
-            : ['#36a2eb', '#ffcd56', '#ff6384'];
+            : ['#36a2eb', '#ff6384', '#ffcd56'];
 
         const ctx = canvas.getContext('2d');
         macroChartInstance = new Chart(ctx, {

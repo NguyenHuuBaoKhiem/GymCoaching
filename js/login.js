@@ -272,7 +272,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // ===============================================
-// BỘ ĐẾM THỜI GIAN HOẠT ĐỘNG 
+// 5.BỘ ĐẾM THỜI GIAN HOẠT ĐỘNG 
 // ===============================================
 setInterval(() => {
     // 1. Lấy user hiện tại
