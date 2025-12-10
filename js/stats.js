@@ -1,7 +1,3 @@
-// ===============================================
-// FILE: js/stats.js - Xử lý Profile & Chỉ số (Firestore R/W)
-// ===============================================
-
 function initializeProfileLogic() {
     // Chỉ chạy logic Profile nếu đang ở trang Profile
     if (!window.location.pathname.includes('gymer-profile.html')) {

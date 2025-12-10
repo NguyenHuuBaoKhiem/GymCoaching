@@ -428,3 +428,203 @@ body.dark-mode .day-box.today:not(.checked) {
     50% { border-color: rgba(255, 107, 0, 0.3); opacity: 0.7; }
     100% { border-color: var(--color-primary); opacity: 1; }
 }
+
+/* ================================================= */
+/* TỐI ƯU HÓA RESPONSIVE (TABLET & MOBILE) */
+/* ================================================= */
+
+/* 1. TABLET & MÀN HÌNH NHỎ (Dưới 1024px) */
+@media screen and (max-width: 1024px) {
+    
+    /* --- Layout Chính --- */
+    .profile-content-grid {
+        display: flex;
+        flex-direction: column !important;
+        gap: 20px;
+    }
+
+    .left-column, .right-column {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: none;
+    }
+
+    .left-column { order: 1; }
+    .right-column { order: 2; }
+
+    /* --- Biểu đồ Dinh dưỡng --- */
+    .macro-charts-wrapper {
+        display: flex;
+        flex-direction: column !important;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .chart-container-half {
+        width: 100% !important;
+        height: 220px; 
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    .macro-details {
+        width: 100%;
+        text-align: center;
+        padding: 0;
+    }
+
+    /* --- Lịch Check-in (Heatmap) --- */
+    .heatmap-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+    }
+
+    .day-box {
+        aspect-ratio: 1/1; 
+        height: auto;
+        font-size: 0.9rem;
+    }
+}
+
+/* ================================================= */
+/* 2. MOBILE (Dưới 768px)*/
+/* ================================================= */
+@media screen and (max-width: 768px) {
+    
+    /* --- Navbar tổng thể --- */
+    .navbar {
+        flex-direction: column;
+        padding: 0; 
+        background-color: #111; 
+    }
+
+    /* --- Logo --- */
+    .logo {
+        padding: 15px 0; 
+    }
+
+    /* --- MENU LƯỚT NGANG --- */
+    .menu {
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap !important; 
+        overflow-x: auto;  
+        justify-content: flex-start;
+        align-items: center;
+        gap: 0; 
+        
+        border-top: 1px solid #222; 
+        border-bottom: 1px solid #222;
+        
+        /* Ẩn thanh cuộn */
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    /* Ẩn thanh cuộn trên Chrome/Safari */
+    .menu::-webkit-scrollbar {
+        display: none; 
+    }
+    
+    /* Style cho từng mục menu  */
+    .menu a, .menu-item {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #ccc; 
+        text-decoration: none;
+        padding: 15px 20px; 
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        position: relative; 
+    }
+
+    /* Hiệu ứng khi Active/Hover  */
+    .menu a:hover, .menu a.active {
+        color: #f15a24; 
+        background: rgba(255, 255, 255, 0.03) !important; 
+    }
+
+    /* --- Phần User & Darkmode --- */
+    .right-controls {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 15px 0;
+        border-top: 1px solid #222; 
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+        padding: 20px 15px;
+    }
+
+    .profile-details h1 {
+        font-size: 1.4rem;
+        line-height: 1.4;
+    }
+    
+    #metrics-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 3. MOBILE RẤT NHỎ (Dưới 375px) */
+@media screen and (max-width: 375px) {
+    .day-box {
+        font-size: 0.75rem; 
+    }
+    
+    .profile-details h1 {
+        font-size: 1.3rem;
+    }
+    
+    .menu a {
+        font-size: 0.75rem;
+        padding: 6px 10px;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .right-column {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .rank-card { order: 1; }           
+    .body-stats-summary { order: 2; }  
+    .checkin-heatmap { order: 3; }     
+    .nutrition-macro { order: 4; }     
+
+    .rank-card {
+        padding: 15px !important; 
+    }
+
+    .rank-card h3 {
+        font-size: 1.1rem !important; 
+        margin-bottom: 10px !important;
+    }
+
+    .progress-bar-container {
+        height: 6px !important; 
+        margin: 10px 0 !important;
+        background-color: #333; 
+    }
+
+    .rank-display .badge {
+        font-size: 0.8rem;
+        padding: 3px 8px;
+    }
+
+    .rank-card p {
+        font-size: 0.9rem;
+        margin-top: 5px;
+    }
+}

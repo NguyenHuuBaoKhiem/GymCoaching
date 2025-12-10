@@ -97,7 +97,7 @@
                     <div class="profile-card settings-card">
                         <h3><i class="fas fa-sliders-h"></i> Cài đặt & Tùy chỉnh</h3>
 
-                        <a href="#" id="change-password-btn" class="settings-link"><i class="fas fa-lock"></i> Đổi Mật
+                        <a href="#" id="btn-open-changepass" class="settings-link"><i class="fas fa-lock"></i> Đổi Mật
                             khẩu</a>
 
                         <a href="#" id="logout-settings-btn" class="settings-link logout-style">
@@ -159,7 +159,35 @@
         </div>
     </section>
 
-    <script src="js/index.js"></script>
+    <div id="passwordModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close" id="closePassModal">&times;</span>
+            <h2 style="color: #f15a24; text-align: center;">Đổi Mật Khẩu</h2>
+        
+            <form id="changePassForm">
+                <div style="margin-bottom: 15px;">
+                    <label style="color: #ccc;">Mật khẩu hiện tại</label>
+                    <input type="password" id="old-pass" placeholder="Nhập mật khẩu cũ" required 
+                        style="width: 100%; padding: 10px; margin-top: 5px; background: #333; border: 1px solid #444; color: #fff;">
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="color: #ccc;">Mật khẩu mới</label>
+                    <input type="password" id="new-pass" placeholder="Nhập mật khẩu mới" required 
+                        style="width: 100%; padding: 10px; margin-top: 5px; background: #333; border: 1px solid #444; color: #fff;">
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="color: #ccc;">Xác nhận mật khẩu mới</label>
+                    <input type="password" id="confirm-pass" placeholder="Nhập lại mật khẩu mới" required 
+                        style="width: 100%; padding: 10px; margin-top: 5px; background: #333; border: 1px solid #444; color: #fff;">
+                </div>
+
+                <button type="submit" class="btn btn-orange" style="width: 100%;">Lưu Thay Đổi</button>
+            </form>
+        </div>
+    </div>
+
     <script src="js/ui.js"></script>
     <script src="js/login.js"></script>
     <script src="js/profile.js"></script>
